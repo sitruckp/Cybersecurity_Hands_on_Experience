@@ -1,19 +1,31 @@
 # Cybersecurity Hands-On Lab Portfolio
 
 ## Overview
-This repository serves as my personal archive of hands-on cybersecurity projects, artifacts, and learning plans. As an aspiring cybersecurity professional with backgrounds in educational technology and bio-defense, I hold certifications like ISC2 CC and Google Cybersecurity Professional, with ongoing progress in IBM Cybersecurity Analyst and CompTIA Security+ prep. I'm documenting practical labs in a Kali + Debian environment, emphasizing ethical, isolated setups for skills like server hardening, vulnerability scanning, network analysis, incident triage, and now secure website hosting. My labs focus on ethical, isolated environments using Kali Linux, Debian/Ubuntu servers, and tools like ELK ElasticStack, Wireshark, Lynis, Metasploit, and Nikto, now incorporating secure web hosting and basic programming (Python, HTML) for security applications. All activities remain lab-confined to prioritize safety, compliance, and risk mitigation—aligning with frameworks like NIST RMF and CIS Benchmarks.
+This repository serves as my personal archive of hands-on cybersecurity projects, artifacts, and learning plans. As an aspiring cybersecurity professional with backgrounds in educational technology and bio-defense, I hold certifications like ISC2 CC and Google Cybersecurity Professional, with ongoing progress in IBM Cybersecurity Analyst and CompTIA CySA+ prep. I'm documenting practical labs in a Kali + Debian/Ubuntu environment, emphasizing ethical, isolated setups for skills like server hardening, vulnerability scanning, network analysis, incident triage, and now secure website hosting. My labs focus on ethical, isolated environments using Kali Linux, Debian/Ubuntu servers, and tools like ELK ElasticStack, Wireshark, Lynis, Metasploit, Nikto, and Wazuh, now incorporating multi-sensor detection, local AI-assisted alert triage, and real-time Slack notifications. All activities remain lab-confined to prioritize safety, compliance, and risk mitigation—aligning with frameworks like NIST RMF and CIS Benchmarks.
 
 Recent achievements:
 - Improved Lynis hardening score to 82 on Debian server via sysctl tweaks and service audits.
-- Deployed ELK ElasticStack on Ubuntu laptop with Elastic Agents on Ubuntu labserver. 
+- Deployed ELK ElasticStack on Ubuntu laptop with Elastic Agents on Ubuntu labserver.
 - Completed a Python mini-course tailored for cybersecurity, with scripts for log parsing and web request analysis.
 - Explored HTML for web vulnerability awareness, aligning with OWASP Top 10 mitigations.
 - Deployed and secured a test website on Debian with Nginx, SSL/TLS (Certbot), and Nikto/OWASP ZAP scans.
+- **Deployed Wazuh (Docker single-node) on labserver (Lenovo ThinkPad E520, Ubuntu 24.04, 12 GB RAM) as the primary detection platform.**
+- **Built a multi-sensor detection lab: GVM vulnerability scan → identification of intentional DVWA target → custom Suricata rules on both labserver and labserver2 → Suricata alerts ingested into central Wazuh. Log rotation configured on both sensors.**
+- **Configured Wazuh Integrator to forward level 10+ alerts to a private Slack channel (`#wazuh-alerts`) via incoming webhook.**
+- **Established a local AI triage pipeline: Wazuh alerts are copied from labserver to a Windows NUC (16 GB RAM) running Ollama. Models such as qwen3.5:4b produce usable analyst-style summaries of alerts. All processing remains on the private lab network.**
+- **Deployed intentionally vulnerable targets and a honeypot in Docker (DVWA, OWASP Juice Shop, Cowrie SSH honeypot) for controlled practice, restricted to the lab LAN.**
 
 Key goals:
 - Build portfolio evidence for interviews (e.g., logs, reports, configurations, and web hosting security artifacts).
 - Track progress with metrics like Lynis scores, risk mitigations, mitigated OWASP risks, incident response times and web vulnerability assessments.
-- Merge insights from multiple LLM-generated plans for a customized 10-week SOC analyst journey, now incorporating secure web deployment and programming.
+- Merge insights from multiple LLM-generated plans for a customized 10-week SOC analyst journey, now incorporating secure web deployment, programming, multi-sensor detection, local AI-assisted triage, and notification pipelines.
+
+## Lab Architecture Notes
+- **labserver** (Lenovo ThinkPad E520): Ubuntu Server 24.04, Wazuh manager/indexer/dashboard in Docker, primary Suricata sensor. Ethernet 192.168.0.199. SSH on port 2222.
+- **labserver2** (Lenovo 80TJ): Secondary Suricata sensor forwarding alerts to the central Wazuh manager.
+- **Windows AI host** (GMKtec NUC): Dedicated Ollama instance for offloading AI triage from the resource-constrained labserver.
+- **Slack**: Private `#wazuh-alerts` channel receiving level 10+ Wazuh alerts via incoming webhook.
+- All services kept on the isolated lab LAN; no internet exposure of management or AI interfaces.
 
 ## Repository Structure
 - **/plans/**: LLM-generated 10-week learning plans and analyses.
@@ -32,13 +44,23 @@ Key goals:
   - Metasploit logs: Ethical testing results, including web exploit simulations in isolated environments.
   - Risk registers/reports: Week-specific Markdowns like asset inventories, incident runbooks, and web hosting vulnerability scans (e.g., using Nikto or OWASP ZAP).
   - Web artifacts: Configuration files (e.g., nginx.conf snippets), SSL cert logs, and access/error logs from hosted site tests.
+  - **wazuh-ollama-triage.md**: Documentation of the working local AI triage pipeline (Wazuh alerts → Windows Ollama).
+
+- **/Home CS Lab – Detection & Analysis/**: Current detection engineering and notification write-ups.
+  - **wazuh-slack-webhook-integration.md**: Step-by-step record of forwarding Wazuh level 10+ alerts to Slack via incoming webhook.
+  - **gvm-suricata-wazuh-multisensor-lab.md**: GVM scan → custom Suricata rules → multi-sensor Wazuh collection.
+  - **home-lab-portfolio.md**: Overview of the low-budget detection & analysis platform.
+  - Additional lab notes, hardening baselines, and build documentation.
 
 - **/scripts/**: Simple tools for audits/parsing (e.g., parser.py for logs), now with web-focused scripts like automated SSL renewal checks or log analyzers for suspicious web requests.
 
 ## Prerequisites for Replicating Labs
-- Debian 13 server (hardened as per guides).
+- Debian/Ubuntu server (hardened as per guides).
 - Kali Linux VM/workstation.
 - Tools: Install via `sudo apt install lynis nmap wireshark fail2ban auditd metasploit-framework apache2 nginx certbot nikto` (adjust per plan; add web tools like Certbot for SSL).
+- Wazuh Docker single-node stack on the lab server.
+- Ollama on a separate Windows or Linux host with sufficient RAM for local models.
+- Slack workspace with an incoming webhook (for alert notifications).
 - GitHub Desktop on Windows for easy uploads (as used for artifacts).
 - Ethical mindset: All testing is self-contained; no external targets. For web hosting, use local domains or self-signed certs initially to avoid production exposure.
 
@@ -55,6 +77,8 @@ Key goals:
 - Deploy secure website: Install Nginx (`sudo apt install nginx`), create a basic site in /var/www/html, enable SSL with Certbot (`sudo certbot --nginx`), and restrict access via .htaccess or Nginx configs.
 - Analyze: Use LLM_Plan_Analysis.md to pick best exercises (e.g., Plan 3's Hydra sim for IAM testing, extended to web auth brute-force defenses). Scan the hosted site with Nikto or ZAP, mitigate findings (e.g., disable directory listing), and document in artifacts.
 - Monitor: Set up Auditd rules for web logs (`auditctl -w /var/log/nginx/access.log -p wa`) and review for anomalies.
+- **Notifications**: Configure Wazuh Integrator to send level 10+ alerts to Slack (see Home CS Lab – Detection & Analysis/wazuh-slack-webhook-integration.md).
+- **AI triage**: Copy recent Wazuh alerts from labserver and send selected events to a local Ollama model for summarization (see artifacts/wazuh-ollama-triage.md or Home CS Lab – Detection & Analysis/).
 
 ## Resources Integrated
 - Frameworks: NIST RMF, CIS Benchmarks, MITRE ATT&CK, OWASP for web security.
@@ -65,7 +89,7 @@ Key goals:
 - Integrate advanced web security: Implement ModSecurity WAF, rate limiting, and CSP headers; test with simulated attacks in Metasploit.
 - Expand monitoring: Add tools like OSSEC or ELK Stack for real-time web log analysis and alerting.
 - Portfolio enhancement: Create a demo video of the hosted site under attack simulation (ethical, lab-only), with triage steps.
-- Career tie-in: Use this for interview demos, e.g., "How I secured a web server against OWASP risks."
-- Next lab phase: Week 5+ in plans—focus on incident response for web incidents, including forensics on captured traffic.
+- Career tie-in: Use this for interview demos, e.g., "How I secured a web server against OWASP risks," "How I built multi-sensor detection with Suricata and Wazuh," or "How I added local AI-assisted alert triage with Slack notifications."
+- Next lab phase: Week 5+ in plans—focus on incident response for web incidents, including forensics on captured traffic. Continue refining the Wazuh + Ollama pipeline (higher-severity filtering, reusable scripts, prompt tuning) and notification routing.
 
 This repo evolves with my labs—feel free to fork for your own journey.
