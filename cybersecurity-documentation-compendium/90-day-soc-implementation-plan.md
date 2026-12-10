@@ -1,12 +1,15 @@
 # 90-Day Plan – Establish In-House Blue Team (SOC) Capability
 
-**Prepared by:** Kevin P. Curtis
+**Public Portfolio Edition**  
+**Date:** 2026
 
-With the short-term managed detection and response (MDR/SOC) engagement coming to a close, the University could take additional steps beyond server hardening (firewalls, strong 15-character passwords, and MFA) that align with the NIST Cybersecurity Framework.
+## Overview
 
-By leveraging mostly free, open-source tools and a 90-day phased approach, the University can establish an in-house Blue Team (SOC) for continuous monitoring and response, followed by its own Red Team tasked with testing those controls through authorized, controlled simulations.
+With short-term managed detection and response (MDR/SOC) engagements coming to a close, a higher-education institution can take additional steps beyond basic server hardening (firewalls, strong passwords, and MFA) that align with the NIST Cybersecurity Framework.
 
-This approach allows the University to gain:
+By leveraging mostly free, open-source tools and a 90-day phased approach, the institution can establish an in-house Blue Team (SOC) for continuous monitoring and response, followed by controlled Red Team validation.
+
+This approach allows the institution to gain:
 - Better visibility into threats across servers and endpoints.
 - Faster detection and response to incidents, protecting student data, research, and operations.
 - Valuable hands-on learning opportunity for IT staff and interested students.
@@ -48,4 +51,9 @@ This approach allows the University to gain:
 **Expected Outcome:** Clear identification of gaps and a roadmap for continued improvement.
 
 ## Conclusion
-This 90-day plan provides a practical, low-cost foundation for building internal cybersecurity capabilities. It can run in parallel with other hardening efforts and positions the University for long-term resilience and compliance.
+
+This 90-day plan provides a practical, low-cost foundation for building internal cybersecurity capabilities. It can run in parallel with other hardening efforts and positions the institution for long-term resilience and compliance.
+
+---
+
+*Disclaimer: Generalized public portfolio version for educational use.*

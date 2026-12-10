@@ -1,18 +1,19 @@
 # Incident Response Framework — Playbooks
 
-**Classification:** Confidential — Internal Use Only  
-**Prepared by:** Kevin P. Curtis  
-**Date:** April 2026
+**Public Portfolio Edition**  
+**Date:** 2026  
+**Classification:** Public – Educational / Portfolio Use
 
 ## Overview & Framework Alignment
-Standardized playbooks aligned to NIST SP 800-61 Rev. 2, NIST CSF 2.0, CIS Critical Security Control 17, CISA guidance, MITRE ATT&CK, and OWASP.  
+
+Standardized playbooks aligned to NIST SP 800-61 Rev. 2, NIST CSF 2.0, CIS Critical Security Control 17, CISA guidance, MITRE ATT&CK, and OWASP.
 
 **Authority Model:** SOC recommends actions; Server Operations executes disruptive controls.
 
 ### Playbook 1: Ransomware and/or Data Exfiltration
 **Severity:** High to Critical  
 **Triggers:** Ransom notes, encryption activity, outbound data spikes, SIEM alerts  
-**MITRE ATT&CK:** Impact (TA0040), Exfiltration (TA0010), Lateral Movement (TA0008)  
+**MITRE ATT&CK:** Impact (TA0040), Exfiltration (TA0010), Lateral Movement (TA0008)
 
 **Checklist:**
 - Detection & Analysis
@@ -24,7 +25,7 @@ Standardized playbooks aligned to NIST SP 800-61 Rev. 2, NIST CSF 2.0, CIS Criti
 
 ### Playbook 2: Phishing / Business Email Compromise (BEC)
 **Triggers:** User reports, mail gateway alerts, anomalous sign-ins  
-**MITRE ATT&CK:** Initial Access (TA0001), Credential Access (TA0006)  
+**MITRE ATT&CK:** Initial Access (TA0001), Credential Access (TA0006)
 
 **Checklist:**
 - Validate email and scope impact
@@ -34,7 +35,7 @@ Standardized playbooks aligned to NIST SP 800-61 Rev. 2, NIST CSF 2.0, CIS Criti
 
 ### Playbook 3: Compromised User Account
 **Triggers:** Impossible travel, failed logins, anomalous access  
-**MITRE ATT&CK:** Credential Access (TA0006), Persistence (TA0003)  
+**MITRE ATT&CK:** Credential Access (TA0006), Persistence (TA0003)
 
 **Checklist:**
 - Account suspension and session revocation
@@ -45,7 +46,7 @@ Standardized playbooks aligned to NIST SP 800-61 Rev. 2, NIST CSF 2.0, CIS Criti
 ### Playbook 4: Confirmed Data Breach / Regulated Data Exposure
 **Severity:** Critical  
 **Triggers:** Evidence of exfiltration or third-party notification  
-**MITRE ATT&CK:** Exfiltration (TA0010)  
+**MITRE ATT&CK:** Exfiltration (TA0010)
 
 **Checklist:**
 - Activate CSIRT
@@ -55,7 +56,13 @@ Standardized playbooks aligned to NIST SP 800-61 Rev. 2, NIST CSF 2.0, CIS Criti
 - Recovery and post-incident review
 
 ## Appendix B – CIS Critical Security Control 17 Mapping
-(Full crosswalk table preserved from original — every safeguard mapped to playbooks.)
+
+(Full crosswalk table can be maintained in the operational environment — every safeguard mapped to playbooks.)
 
 ## Appendix C – Executive Summary of Playbooks
+
 These playbooks provide a standardized, defensible approach to handling cyber incidents while minimizing operational risk and supporting compliance, insurance, and audit requirements.
+
+---
+
+*Disclaimer: Generalized public portfolio version for educational use.*

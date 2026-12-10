@@ -1,11 +1,11 @@
 # 180-Day Phased Plan to Build a Sustainable Cybersecurity Blue Team (SOC)
 
-**Prepared by:** Kevin P. Curtis  
-**Date:** April 2026
+**Public Portfolio Edition**  
+**Date:** 2026
 
 ## Executive Summary
 
-This proposal outlines a measured, low-risk 180-day roadmap to establish a sustainable in-house Security Operations Center (SOC) capability at the University. The plan prioritizes visibility, detection, and operational stability before introducing automation or adversarial testing, aligning with best practices in higher-education environments.
+This proposal outlines a measured, low-risk 180-day roadmap to establish a sustainable in-house Security Operations Center (SOC) capability in a higher-education environment. The plan prioritizes visibility, detection, and operational stability before introducing automation or adversarial testing.
 
 The approach emphasizes:
 - Blue Team first development
@@ -13,7 +13,7 @@ The approach emphasizes:
 - Sequential maturity, layering capabilities thoughtfully
 - Controlled validation through Purple Teaming rather than early Red Team exercises
 
-By Day 180, the University will have a mature defensive posture supported by centralized monitoring, tuned detections, limited automation, and proven response processes—without introducing unnecessary operational risk.
+By Day 180, the institution will have a mature defensive posture supported by centralized monitoring, tuned detections, limited automation, and proven response processes—without introducing unnecessary operational risk.
 
 This plan aligns with the NIST Cybersecurity Framework (Identify → Protect → Detect → Respond) and can begin with a small pilot on non-critical systems. Costs remain minimal using open-source options, with clearly defined commercial alternatives if desired.
 
@@ -149,7 +149,8 @@ This plan aligns with the NIST Cybersecurity Framework (Identify → Protect →
 - CrowdStrike Falcon
 - Splunk (with integrated playbooks)
 
-## Benefits to the University
+## Benefits
+
 - Increased visibility across endpoints, servers, and networks
 - Faster detection and response to security events
 - Reduced operational risk through phased, observe-first deployment
@@ -157,4 +158,9 @@ This plan aligns with the NIST Cybersecurity Framework (Identify → Protect →
 - Scalable foundation for future maturity
 
 ## Conclusion
-This 180-day plan provides a stable, defensible, and sustainable path for improving the University’s cybersecurity posture while minimizing disruption. It balances security improvement with operational reality and positions the University for long-term resilience.
+
+This 180-day plan provides a stable, defensible, and sustainable path for improving cybersecurity posture while minimizing disruption. It balances security improvement with operational reality and positions the institution for long-term resilience.
+
+---
+
+*Disclaimer: Generalized public portfolio version for educational use.*
