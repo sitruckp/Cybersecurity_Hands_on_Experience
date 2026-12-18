@@ -52,7 +52,7 @@ Removed the same intentional targets that had previously been running on the pri
 |-------------|-----------------|-------------------------------|
 | labserver   | 192.168.0.199   | Primary detection (Wazuh + Suricata) |
 | labtarget   | 192.168.0.123   | Dedicated vulnerable targets (Docker) |
-| labserver2  | (Lenovo 80TJ)   | Secondary Suricata sensor     |
+| labserver2  | 192.168.0.110   | Secondary Suricata sensor     |
 
 ## Notes
 - labtarget is resource-constrained (~4 GB RAM). Run only one vulnerable container at a time.
